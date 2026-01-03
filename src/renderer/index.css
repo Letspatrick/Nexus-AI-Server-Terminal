@@ -1,0 +1,182 @@
+@import 'xterm/css/xterm.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+:root {
+  --nexus-primary: #00f0ff;
+  --nexus-secondary: #ff00aa;
+  --nexus-accent: #7b00ff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.nexus.border') transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: theme('colors.nexus.border');
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.nexus.muted');
+}
+
+/* Glassmorphism */
+@layer utilities {
+  .glass {
+    @apply bg-nexus-surface/70 backdrop-blur-xl border border-nexus-border/50;
+  }
+  
+  .glass-card {
+    @apply bg-nexus-card/80 backdrop-blur-lg border border-nexus-border/30 rounded-xl;
+  }
+  
+  .glass-panel {
+    @apply bg-nexus-surface/50 backdrop-blur-md border border-nexus-border/20;
+  }
+}
+
+/* Neon glow text */
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  .text-glow-sm {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+}
+
+/* Gradient borders */
+@layer utilities {
+  .border-gradient {
+    border: 1px solid transparent;
+    background: 
+      linear-gradient(theme('colors.nexus.card'), theme('colors.nexus.card')) padding-box,
+      linear-gradient(135deg, var(--nexus-primary), var(--nexus-secondary)) border-box;
+  }
+}
+
+/* Terminal specific styles */
+.xterm {
+  padding: 8px;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* Button hover effects */
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           bg-gradient-to-r from-nexus-primary to-cyan-400
+           text-nexus-bg hover:shadow-glow hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           bg-nexus-surface border border-nexus-border
+           text-nexus-text hover:border-nexus-primary hover:text-nexus-primary;
+  }
+  
+  .btn-danger {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           bg-nexus-error/20 border border-nexus-error/50
+           text-nexus-error hover:bg-nexus-error hover:text-white;
+  }
+  
+  .btn-success {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           bg-nexus-success/20 border border-nexus-success/50
+           text-nexus-success hover:bg-nexus-success hover:text-nexus-bg;
+  }
+}
+
+/* Input styles */
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg
+           bg-nexus-bg border border-nexus-border
+           text-nexus-text placeholder:text-nexus-muted
+           focus:outline-none focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary
+           transition-all duration-200;
+  }
+  
+  .input-label {
+    @apply block text-sm font-medium text-nexus-muted mb-2;
+  }
+}
+
+/* Card animations */
+@layer utilities {
+  .card-hover {
+    @apply transition-all duration-300
+           hover:border-nexus-primary/50 hover:shadow-glow hover:-translate-y-1;
+  }
+}
+
+/* Cyber grid background */
+.cyber-bg {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Status indicators */
+@layer components {
+  .status-online {
+    @apply w-2.5 h-2.5 rounded-full bg-nexus-success shadow-[0_0_8px_theme('colors.nexus.success')];
+  }
+  
+  .status-offline {
+    @apply w-2.5 h-2.5 rounded-full bg-nexus-muted;
+  }
+  
+  .status-connecting {
+    @apply w-2.5 h-2.5 rounded-full bg-nexus-warning animate-pulse;
+  }
+  
+  .status-error {
+    @apply w-2.5 h-2.5 rounded-full bg-nexus-error;
+  }
+}
+
+/* Drag region for Electron window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Code block styling */
+.code-block {
+  @apply bg-nexus-bg border border-nexus-border rounded-lg p-4 font-mono text-sm overflow-x-auto;
+}
+
+/* Loading spinner */
+@keyframes spin-glow {
+  0% { transform: rotate(0deg); box-shadow: 0 0 10px var(--nexus-primary); }
+  50% { box-shadow: 0 0 20px var(--nexus-primary); }
+  100% { transform: rotate(360deg); box-shadow: 0 0 10px var(--nexus-primary); }
+}
+
+.loading-spinner {
+  @apply w-6 h-6 border-2 border-nexus-primary border-t-transparent rounded-full;
+  animation: spin-glow 1s linear infinite;
+}
